@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شروق المعرفة | منصة تعليمية وأكاديمية</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Tahoma, sans-serif;
+            background: #f7f9fc;
+            color: #1f2937;
+            line-height: 1.8;
+        }
+
+        header {
+            background: #12355b;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            background: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: #12355b;
+            font-size: 46px;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            color: #c28b2c;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: auto;
+            color: #555;
+            font-size: 18px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            background: #c28b2c;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #12355b;
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #12355b;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        footer {
+            background: #12355b;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 700px) {
+            .header-content {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+
+        <div class="logo">شروق المعرفة</div>
+
+        <nav>
+            <a href="#home">الرئيسية</a>
+            <a href="#thesis">رسالة الماجستير</a>
+            <a href="#articles">المقالات</a>
+            <a href="#research">الأبحاث</a>
+            <a href="#library">المكتبة</a>
+            <a href="#teachers">موارد المعلمين</a>
+        </nav>
+
+    </div>
+</header>
+
+<section class="hero" id="home">
+
+    <h1>شروق المعرفة</h1>
+
+    <h2>نحو تعلمٍ أسهل ومعرفةٍ أوسع</h2>
+
+    <p>
+        منصة تعليمية وأكاديمية تهدف إلى نشر المعرفة،
+        وتقديم المقالات التعليمية، والبحوث العلمية،
+        والموارد المفيدة للطلاب والمعلمين والباحثين.
+    </p>
+
+    <a href="#sections" class="button">اكتشف الموقع</a>
+
+</section>
+
+<section class="section" id="sections">
+
+    <h2 class="section-title">أقسام شروق المعرفة</h2>
+
+    <div class="cards">
+
+        <div class="card" id="thesis">
+            <h3>🎓 رسالة الماجستير</h3>
+            <p>
+                عرض رسالة الماجستير وملخصها وفصولها
+                ونتائجها ومراجعها.
+            </p>
+        </div>
+
+        <div class="card" id="articles">
+            <h3>📚 المقالات التعليمية</h3>
+            <p>
+                مقالات تعليمية وأكاديمية مبسطة
+                تساعد على اكتساب المعرفة.
+            </p>
+        </div>
+
+        <div class="card" id="research">
+            <h3>🔬 البحث العلمي</h3>
+            <p>
+                أبحاث ودراسات ومواد تساعد الطلاب
+                والباحثين في تطوير مهارات البحث.
+            </p>
+        </div>
+
+        <div class="card" id="library">
+            <h3>📖 المكتبة</h3>
+            <p>
+                مصادر وملفات تعليمية
+                يمكن الاستفادة منها في التعلم والبحث.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🇬🇧 تعلم الإنجليزية</h3>
+            <p>
+                مواد وأنشطة تساعد المتعلمين
+                على تطوير مهارات اللغة الإنجليزية.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📘 Intensive Reading</h3>
+            <p>
+                مواد تعليمية وأنشطة لتطوير
+                مهارات القراءة المكثفة.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🤝 Cooperative Inquiry</h3>
+            <p>
+                موارد تعليمية حول استراتيجية
+                الاستقصاء التعاوني.
+            </p>
+        </div>
+
+        <div class="card" id="teachers">
+            <h3>👨‍🏫 موارد المعلمين</h3>
+            <p>
+                أنشطة واختبارات ومواد تعليمية
+                يمكن للمعلمين الاستفادة منها.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>© 2026 شروق المعرفة — جميع الحقوق محفوظة</p>
+
+    <p>منصة تعليمية وأكاديمية لنشر المعرفة</p>
+
+</footer>
+
+</body>
+</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
