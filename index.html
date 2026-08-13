@@ -1,274 +1,2154 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شروق المعرفة | منصة تعليمية وأكاديمية</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shorouq Almaarefa is an educational and academic platform for English language learning, intensive reading, cooperative inquiry, scientific research, digital resources, and formative assessment.">
+<meta name="application-name" content="Shorouq Almaarefa Educational Platform">
+<meta name="data-stage-version" content="10.0">
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<title>Shorouq Almaarefa | Educational Platform</title>
 
-        body {
-            font-family: Arial, Tahoma, sans-serif;
-            background: #f7f9fc;
-            color: #1f2937;
-            line-height: 1.8;
-        }
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
 
-        header {
-            background: #12355b;
-            color: white;
-            padding: 20px 8%;
-        }
+:root{
+    --primary:#12355B;
+    --secondary:#247DA8;
+    --accent:#C28B2C;
+    --bg:#F3F6FA;
+    --card:#FFFFFF;
+    --text:#243447;
+    --muted:#687586;
+    --border:#DCE5EE;
+    --success:#2E8B57;
+    --danger:#B84A4A;
+    --sidebar:270px;
+    --top:50px;
+    --shadow:0 8px 25px rgba(18,53,91,.08);
+    --shadow-hover:0 15px 35px rgba(18,53,91,.15);
+}
 
-        .header-content {
-            max-width: 1200px;
-            margin: auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-        }
+html{
+    scroll-behavior:smooth;
+}
 
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-        }
+body{
+    font-family:Arial,Tahoma,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    line-height:1.7;
+}
 
-        nav {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
+/* TOP BAR */
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 15px;
-        }
+.topbar{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:var(--top);
+    background:var(--primary);
+    color:#fff;
+    z-index:3000;
+    box-shadow:0 2px 12px rgba(0,0,0,.15);
+}
 
-        nav a:hover {
-            text-decoration: underline;
-        }
+.topbar-content{
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+}
 
-        .hero {
-            background: white;
-            padding: 80px 20px;
-            text-align: center;
-        }
+.top-tools{
+    display:flex;
+    gap:6px;
+    align-items:center;
+}
 
-        .hero h1 {
-            color: #12355b;
-            font-size: 46px;
-            margin-bottom: 15px;
-        }
+.top-tools button{
+    border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.1);
+    color:#fff;
+    padding:6px 10px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.2s;
+}
 
-        .hero h2 {
-            color: #c28b2c;
-            font-size: 24px;
-            margin-bottom: 20px;
-        }
+.top-tools button:hover{
+    background:rgba(255,255,255,.2);
+    transform:translateY(-1px);
+}
 
-        .hero p {
-            max-width: 750px;
-            margin: auto;
-            color: #555;
-            font-size: 18px;
-        }
+.clock{
+    font-size:14px;
+}
 
-        .button {
-            display: inline-block;
-            margin-top: 30px;
-            background: #c28b2c;
-            color: white;
-            padding: 12px 28px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-        }
+/* SITE MAP BUTTON */
 
-        .section {
-            max-width: 1200px;
-            margin: auto;
-            padding: 60px 20px;
-        }
+.site-map-button{
+    border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    padding:6px 11px;
+    border-radius:7px;
+    cursor:pointer;
+    font-family:inherit;
+}
 
-        .section-title {
-            text-align: center;
-            color: #12355b;
-            font-size: 30px;
-            margin-bottom: 35px;
-        }
+.site-map-button:hover{
+    background:rgba(255,255,255,.22);
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
-        }
+/* SIDEBAR */
 
-        .card {
-            background: white;
-            padding: 28px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-            text-align: center;
-        }
+.sidebar{
+    position:fixed;
+    top:var(--top);
+    right:0;
+    bottom:0;
+    width:var(--sidebar);
+    background:var(--card);
+    border-left:1px solid var(--border);
+    z-index:2000;
+    overflow-y:auto;
+    box-shadow:-4px 0 20px rgba(18,53,91,.06);
+    transition:.25s;
+}
 
-        .card h3 {
-            color: #12355b;
-            margin-bottom: 10px;
-        }
+.logo{
+    padding:25px 18px;
+    border-bottom:1px solid var(--border);
+    text-align:center;
+}
 
-        .card p {
-            color: #666;
-            font-size: 15px;
-        }
+.logo-mark{
+    width:55px;
+    height:55px;
+    margin:auto auto 10px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;
+    font-size:25px;
+    font-weight:bold;
+    box-shadow:0 8px 20px rgba(18,53,91,.18);
+}
 
-        footer {
-            background: #12355b;
-            color: white;
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 30px;
-        }
+.logo h2{
+    color:var(--primary);
+    font-size:18px;
+}
 
-        @media (max-width: 700px) {
-            .header-content {
-                flex-direction: column;
-            }
+.logo p{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:3px;
+}
 
-            nav {
-                justify-content: center;
-            }
+.nav{
+    padding:15px 10px;
+}
 
-            .hero h1 {
-                font-size: 34px;
-            }
-        }
-    </style>
+.nav-title{
+    color:var(--muted);
+    font-size:11px;
+    font-weight:bold;
+    padding:12px;
+}
+
+.nav a{
+    display:block;
+    padding:12px 14px;
+    margin:3px 0;
+    border-radius:9px;
+    text-decoration:none;
+    color:var(--text);
+    font-size:14px;
+    transition:.2s;
+}
+
+.nav a:hover,
+.nav a.active{
+    background:#EAF2F8;
+    color:var(--primary);
+    font-weight:bold;
+    transform:translateX(-3px);
+}
+
+/* MAIN */
+
+.main{
+    margin-right:var(--sidebar);
+    padding-top:var(--top);
+    min-height:100vh;
+    transition:.25s;
+}
+
+/* HEADER */
+
+.header{
+    height:75px;
+    background:rgba(255,255,255,.97);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    position:sticky;
+    top:var(--top);
+    z-index:1500;
+    box-shadow:0 3px 15px rgba(18,53,91,.04);
+}
+
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.menu{
+    width:42px;
+    height:42px;
+    border:1px solid var(--border);
+    background:#fff;
+    border-radius:10px;
+    color:var(--primary);
+    font-size:20px;
+    cursor:pointer;
+}
+
+.menu:hover{
+    background:#EAF2F8;
+}
+
+.header h1{
+    font-size:20px;
+    color:var(--primary);
+}
+
+.header p{
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* CONTENT */
+
+.content{
+    width:100%;
+    max-width:1600px;
+    margin:auto;
+    padding:25px;
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(120deg,var(--primary),var(--secondary));
+    color:#fff;
+    border-radius:20px;
+    padding:35px;
+    margin-bottom:22px;
+    box-shadow:0 12px 30px rgba(18,53,91,.15);
+}
+
+.hero::before,
+.hero::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.06);
+}
+
+.hero::before{
+    width:220px;
+    height:220px;
+    top:-100px;
+    left:-70px;
+}
+
+.hero::after{
+    width:160px;
+    height:160px;
+    bottom:-80px;
+    right:-50px;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero small{
+    color:#F4D48C;
+    font-weight:bold;
+}
+
+.hero h2{
+    font-size:30px;
+    margin:8px 0;
+}
+
+.hero p{
+    max-width:750px;
+    color:#E8F1F7;
+    font-size:14px;
+}
+
+/* SEARCH */
+
+.search-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:22px;
+    box-shadow:var(--shadow);
+}
+
+.search-box label{
+    display:block;
+    color:var(--primary);
+    font-weight:bold;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.search-input{
+    width:100%;
+    padding:13px 15px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--card);
+    color:var(--text);
+    font-family:inherit;
+    font-size:14px;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.card{
+    position:relative;
+    overflow:hidden;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+    box-shadow:var(--shadow);
+    transition:.25s;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    right:0;
+    top:0;
+    width:4px;
+    height:100%;
+    background:var(--secondary);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow-hover);
+}
+
+.card h3{
+    color:var(--primary);
+    margin-bottom:7px;
+    font-size:21px;
+}
+
+.card p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* SECTIONS */
+
+.section{
+    margin-top:22px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:25px;
+    box-shadow:var(--shadow);
+    scroll-margin-top:145px;
+}
+
+.section h2{
+    color:var(--primary);
+    margin-bottom:8px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.section h2::after{
+    content:"";
+    display:block;
+    width:45px;
+    height:3px;
+    margin-right:8px;
+    border-radius:10px;
+    background:var(--accent);
+}
+
+.section-intro{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:18px;
+}
+
+/* SERVICES */
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+.service{
+    position:relative;
+    overflow:hidden;
+    padding:20px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    background:#F8FAFD;
+    text-decoration:none;
+    color:var(--text);
+    box-shadow:0 4px 14px rgba(18,53,91,.04);
+    transition:.25s;
+}
+
+.service:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow-hover);
+    border-color:#BFD3E2;
+}
+
+.service-icon{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:13px;
+    background:#EAF2F8;
+    color:var(--primary);
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.service h3{
+    color:var(--primary);
+    font-size:15px;
+    margin-bottom:5px;
+}
+
+.service p{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* GALLERY */
+
+.gallery-toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+
+.gallery-info{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.gallery-filters{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+.gallery-filter{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    padding:7px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.gallery-filter.active,
+.gallery-filter:hover{
+    background:var(--primary);
+    color:#fff;
+    border-color:var(--primary);
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.gallery-item{
+    position:relative;
+    overflow:hidden;
+    min-height:210px;
+    border-radius:15px;
+    border:1px solid var(--border);
+    background:#EAF2F8;
+    cursor:pointer;
+    box-shadow:0 5px 18px rgba(18,53,91,.08);
+    transition:.25s;
+}
+
+.gallery-item:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow-hover);
+}
+
+.gallery-item img{
+    width:100%;
+    height:210px;
+    display:block;
+    object-fit:cover;
+    transition:.3s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.04);
+}
+
+.gallery-caption{
+    position:absolute;
+    right:0;
+    left:0;
+    bottom:0;
+    padding:13px;
+    padding-top:40px;
+    color:#fff;
+    background:linear-gradient(transparent,rgba(0,0,0,.8));
+}
+
+.gallery-caption strong{
+    display:block;
+    font-size:14px;
+}
+
+.gallery-caption span{
+    font-size:11px;
+    opacity:.9;
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(5,15,25,.88);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:5000;
+    padding:25px;
+}
+
+.lightbox.show{
+    display:flex;
+}
+
+.lightbox-content{
+    position:relative;
+    max-width:1000px;
+    width:100%;
+    text-align:center;
+}
+
+.lightbox img{
+    max-width:100%;
+    max-height:75vh;
+    border-radius:12px;
+}
+
+.lightbox-title{
+    color:#fff;
+    margin-top:12px;
+    font-size:15px;
+}
+
+.lightbox-close{
+    position:absolute;
+    top:-45px;
+    left:0;
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:50%;
+    background:#fff;
+    color:var(--primary);
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* BUTTON */
+
+.action-button{
+    padding:10px 18px;
+    border:0;
+    border-radius:8px;
+    background:var(--primary);
+    color:#fff;
+    cursor:pointer;
+    font-family:inherit;
+    transition:.2s;
+}
+
+.action-button:hover{
+    transform:translateY(-1px);
+    opacity:.92;
+}
+
+/* SITE MAP MODAL */
+
+.site-map{
+    position:fixed;
+    inset:0;
+    background:rgba(5,15,25,.72);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:4500;
+}
+
+.site-map.show{
+    display:flex;
+}
+
+.site-map-box{
+    width:min(900px,100%);
+    max-height:85vh;
+    overflow:auto;
+    background:var(--card);
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 25px 70px rgba(0,0,0,.3);
+}
+
+.site-map-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.site-map-header h2{
+    color:var(--primary);
+}
+
+.site-map-close{
+    width:40px;
+    height:40px;
+    border:0;
+    border-radius:10px;
+    background:#EAF2F8;
+    color:var(--primary);
+    font-size:22px;
+    cursor:pointer;
+}
+
+.site-map-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.map-link{
+    display:block;
+    text-decoration:none;
+    color:var(--text);
+    background:#F8FAFD;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:15px;
+    transition:.2s;
+}
+
+.map-link:hover{
+    background:#EAF2F8;
+    color:var(--primary);
+    transform:translateY(-3px);
+}
+
+.map-link strong{
+    display:block;
+    color:var(--primary);
+    margin-bottom:4px;
+}
+
+.map-link span{
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* BACK TO TOP */
+
+.back-top{
+    position:fixed;
+    left:22px;
+    bottom:22px;
+    width:46px;
+    height:46px;
+    border:0;
+    border-radius:50%;
+    background:var(--primary);
+    color:#fff;
+    cursor:pointer;
+    display:none;
+    z-index:2500;
+    box-shadow:0 8px 25px rgba(18,53,91,.25);
+}
+
+.back-top.show{
+    display:block;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:25px;
+    padding:25px;
+    background:var(--primary);
+    color:#fff;
+    text-align:center;
+}
+
+.footer p{
+    font-size:11px;
+    margin-top:5px;
+}
+
+/* DARK */
+
+body.dark{
+    --bg:#0F1924;
+    --card:#172431;
+    --text:#EAF0F5;
+    --muted:#AEBBC6;
+    --border:#304250;
+}
+
+body.dark .header{
+    background:#172431;
+}
+
+body.dark .menu{
+    background:#172431;
+    color:#fff;
+}
+
+body.dark .service,
+body.dark .map-link{
+    background:#1D2C39;
+}
+
+body.dark .nav a:hover,
+body.dark .nav a.active{
+    background:#203442;
+}
+
+body.dark .service-icon,
+body.dark .site-map-close{
+    background:#203442;
+    color:#EAF0F5;
+}
+
+body.dark .gallery-item{
+    background:#203442;
+}
+
+body.dark .gallery-filter,
+body.dark .search-input{
+    background:#172431;
+    color:#EAF0F5;
+}
+
+/* COLLAPSE */
+
+body.collapsed .sidebar{
+    width:80px;
+}
+
+body.collapsed .logo h2,
+body.collapsed .logo p,
+body.collapsed .nav-title{
+    display:none;
+}
+
+body.collapsed .logo{
+    padding:15px 5px;
+}
+
+body.collapsed .nav a{
+    text-align:center;
+    font-size:20px;
+}
+
+body.collapsed .nav a span{
+    display:none;
+}
+
+body.collapsed .main{
+    margin-right:80px;
+}
+
+/* TABLET */
+
+@media(max-width:1100px){
+
+    .cards,
+    .services{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .gallery{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .site-map-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+    .sidebar{
+        transform:translateX(110%);
+    }
+
+    body.mobile-menu .sidebar{
+        transform:translateX(0);
+    }
+
+    .main,
+    body.collapsed .main{
+        margin-right:0;
+    }
+}
+
+@media(max-width:650px){
+
+    .topbar-content{
+        padding:0 8px;
+    }
+
+    .clock{
+        font-size:10px;
+    }
+
+    .top-tools button,
+    .site-map-button{
+        padding:5px 7px;
+        font-size:10px;
+    }
+
+    .header{
+        padding:0 12px;
+    }
+
+    .header h1{
+        font-size:16px;
+    }
+
+    .header p{
+        display:none;
+    }
+
+    .content{
+        padding:15px;
+    }
+
+    .hero{
+        padding:25px 20px;
+    }
+
+    .hero h2{
+        font-size:23px;
+    }
+
+    .cards,
+    .services,
+    .gallery,
+    .site-map-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section{
+        padding:18px;
+    }
+
+    .gallery-item,
+    .gallery-item img{
+        min-height:220px;
+        height:220px;
+    }
+
+    .lightbox{
+        padding:15px;
+    }
+
+    .site-map-box{
+        padding:18px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    html{
+        scroll-behavior:auto;
+    }
+
+    *,
+    *::before,
+    *::after{
+        transition:none !important;
+        animation:none !important;
+    }
+}
+</style>
+
+<style id="phase83-service-enhancements">
+#translateResult,#aiResult{background:rgba(36,125,168,.05);border:1px solid var(--border);border-radius:12px;padding:14px;min-height:48px;}
+#translateTarget,#translateMode{appearance:auto;}
+</style>
+
+<style id="phase10-enhancements">
+.phase10-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.phase10-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}.phase10-card strong{display:block;color:var(--primary);font-size:22px;margin-top:5px}.phase10-muted{color:var(--muted);font-size:12px}.phase10-progress{height:9px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:8px}.phase10-progress span{display:block;height:100%;width:0;background:var(--secondary);transition:width .3s}.phase10-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.phase10-list{display:grid;gap:8px;margin-top:12px}.phase10-item{padding:11px;border:1px solid var(--border);border-radius:10px;background:rgba(36,125,168,.04)}.phase10-status{font-size:12px;padding:5px 8px;border-radius:999px;background:#EAF2F8;color:var(--primary);display:inline-block}.phase10-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}.phase10-table th,.phase10-table td{padding:9px;border-bottom:1px solid var(--border);text-align:right}.phase10-table th{color:var(--primary)}.phase10-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.phase10-input{width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-family:inherit}.phase10-alert{margin-top:10px;padding:10px;border-radius:9px;background:rgba(46,139,87,.08);color:var(--success);font-size:12px}.phase10-danger{background:rgba(184,74,74,.08);color:var(--danger)}
+@media(max-width:1100px){.phase10-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.phase10-grid,.phase10-two{grid-template-columns:1fr}}
+</style>
+
 </head>
 
 <body>
 
-<header>
-    <div class="header-content">
+<!-- TOP BAR -->
 
-        <div class="logo">شروق المعرفة</div>
+<div class="topbar">
+    <div class="topbar-content">
 
-        <nav>
-            <a href="#home">الرئيسية</a>
-            <a href="#thesis">رسالة الماجستير</a>
-            <a href="#articles">المقالات</a>
-            <a href="#research">الأبحاث</a>
-            <a href="#library">المكتبة</a>
-            <a href="#teachers">موارد المعلمين</a>
-        </nav>
+        <div class="clock">
+            Time:
+            <strong id="clock">--:--:--</strong>
+        </div>
+
+        <div class="top-tools">
+
+            <button type="button" onclick="increaseText()">A+</button>
+
+            <button type="button" onclick="decreaseText()">A-</button>
+
+            <button type="button" onclick="toggleDark()">◐</button>
+
+            <button
+                type="button"
+                class="site-map-button"
+                onclick="openSiteMap()">
+                🗺️ Site Map
+            </button>
+
+        </div>
 
     </div>
+</div>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-mark">S</div>
+
+        <h2>Shorouq Almaarefa</h2>
+
+        <p>Educational Dashboard 2026</p>
+
+    </div>
+
+    <nav class="nav">
+
+        <div class="nav-title">Home</div>
+
+        <a href="#home" class="active">
+            🏠 <span>Home</span>
+        </a>
+
+        <div class="nav-title">Education</div>
+
+        <a href="#levels">
+            🎓 <span>Educational Stages</span>
+        </a>
+
+        <a href="#courses">
+            📚 <span>Learning Center</span>
+        </a>
+
+        <a href="#reading">
+            📖 <span>Intensive Reading</span>
+        </a>
+
+        <a href="#inquiry">
+            🤝 <span>Cooperative Inquiry</span>
+        </a>
+
+        <div class="nav-title">Resources</div>
+
+        <a href="#library">
+            📂 <span>Digital Library</span>
+        </a>
+
+        <a href="#gallery">
+            🖼️ <span>Image Gallery</span>
+        </a>
+
+        <a href="#research">
+            🔬 <span>Scientific Research</span>
+        </a>
+
+        <div class="nav-title">Tools</div>
+
+        <a href="#tools">
+            ⚙️ <span>Academic Tools</span>
+        </a>
+
+        <a href="#translator">
+            🌍 <span>Electronic Translator</span>
+        </a>
+
+        <a href="#ai">
+            ✦ <span>Shorouq Almaarefa Assistant</span>
+        </a>
+
+        <a href="#quiz">
+            ✓ <span>Assessment and Learning Activities</span>
+        </a>
+
+        <div class="nav-title">Communication</div>
+
+        <a href="#contact">
+            ✉️ <span>Communication and Messaging</span>
+        </a>
+
+        <div class="nav-title">Advanced Learning</div>
+
+        <a href="#account" id="accountNavLink">
+            🔐 <span>تسجيل الدخول / إنشاء حساب</span>
+        </a>
+
+        <a href="#dashboard">
+            📈 <span>Learning Dashboard</span>
+        </a>
+
+    </nav>
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+<header class="header">
+
+    <div class="header-left">
+        <a href="#account" class="action-button" style="text-decoration:none;display:inline-flex;align-items:center;gap:7px;margin-right:10px;" onclick="setTimeout(function(){var e=document.getElementById('authEmail');if(e)e.focus();},50)">🔐 تسجيل الدخول</a>
+        <a href="#account" class="action-button" style="text-decoration:none;display:inline-flex;align-items:center;gap:7px;" onclick="setTimeout(function(){var e=document.getElementById('authName');if(e)e.focus();},50)">📝 إنشاء حساب</a>
+
+        <button
+            type="button"
+            class="menu"
+            onclick="toggleMenu()">
+            ☰
+        </button>
+
+        <div>
+
+            <h1>Shorouq Almaarefa Dashboard</h1>
+
+            <p>An Integrated Educational and Academic Environment</p>
+
+        </div>
+
+    </div>
+
 </header>
+
+
+<div class="content">
+
+<!-- HOME -->
 
 <section class="hero" id="home">
 
-    <h1>شروق المعرفة</h1>
+    <div class="hero-content">
 
-    <h2>نحو تعلمٍ أسهل ومعرفةٍ أوسع</h2>
+        <small>SHOROUQ ALMAAREFA</small>
 
-    <p>
-        منصة تعليمية وأكاديمية تهدف إلى نشر المعرفة،
-        وتقديم المقالات التعليمية، والبحوث العلمية،
-        والموارد المفيدة للطلاب والمعلمين والباحثين.
-    </p>
+        <h2>Toward Easier Learning and Broader Knowledge</h2>
 
-    <a href="#sections" class="button">اكتشف الموقع</a>
-
-</section>
-
-<section class="section" id="sections">
-
-    <h2 class="section-title">أقسام شروق المعرفة</h2>
-
-    <div class="cards">
-
-        <div class="card" id="thesis">
-            <h3>🎓 رسالة الماجستير</h3>
-            <p>
-                عرض رسالة الماجستير وملخصها وفصولها
-                ونتائجها ومراجعها.
-            </p>
-        </div>
-
-        <div class="card" id="articles">
-            <h3>📚 المقالات التعليمية</h3>
-            <p>
-                مقالات تعليمية وأكاديمية مبسطة
-                تساعد على اكتساب المعرفة.
-            </p>
-        </div>
-
-        <div class="card" id="research">
-            <h3>🔬 البحث العلمي</h3>
-            <p>
-                أبحاث ودراسات ومواد تساعد الطلاب
-                والباحثين في تطوير مهارات البحث.
-            </p>
-        </div>
-
-        <div class="card" id="library">
-            <h3>📖 المكتبة</h3>
-            <p>
-                مصادر وملفات تعليمية
-                يمكن الاستفادة منها في التعلم والبحث.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>🇬🇧 تعلم الإنجليزية</h3>
-            <p>
-                مواد وأنشطة تساعد المتعلمين
-                على تطوير مهارات اللغة الإنجليزية.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>📘 Intensive Reading</h3>
-            <p>
-                مواد تعليمية وأنشطة لتطوير
-                مهارات القراءة المكثفة.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>🤝 Cooperative Inquiry</h3>
-            <p>
-                موارد تعليمية حول استراتيجية
-                الاستقصاء التعاوني.
-            </p>
-        </div>
-
-        <div class="card" id="teachers">
-            <h3>👨‍🏫 موارد المعلمين</h3>
-            <p>
-                أنشطة واختبارات ومواد تعليمية
-                يمكن للمعلمين الاستفادة منها.
-            </p>
-        </div>
+        <p>
+            An educational and academic platform integrating instruction,
+            English language learning, intensive reading,
+            scientific research, digital resources
+            and educational media within one unified dashboard.
+        </p>
 
     </div>
 
 </section>
 
-<footer>
 
-    <p>© 2026 شروق المعرفة — جميع الحقوق محفوظة</p>
+<!-- SEARCH -->
 
-    <p>منصة تعليمية وأكاديمية لنشر المعرفة</p>
+<section class="search-box">
+
+    <label for="siteSearch">
+        🔎 Search the Platform
+    </label>
+
+    <input
+        id="siteSearch"
+        class="search-input"
+        type="search"
+        placeholder="Search for a lesson, section, or educational service..."
+        oninput="searchServices()">
+
+    <p
+        id="searchResult"
+        style="margin-top:8px;color:var(--muted);font-size:12px;">
+    </p>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="cards">
+
+    <div class="card">
+        <h3 aria-hidden="true">🎓</h3>
+        <p>Educational Stages</p>
+    </div>
+
+    <div class="card">
+        <h3 aria-hidden="true">📚</h3>
+        <p>Academic Fields</p>
+    </div>
+
+    <div class="card">
+        <h3 aria-hidden="true">🔬</h3>
+        <p>Research Domains</p>
+    </div>
+
+    <div class="card">
+        <h3 aria-hidden="true">⚙️</h3>
+        <p>Educational Tools</p>
+    </div>
+
+</section>
+
+
+<!-- LEVELS -->
+
+<section class="section" id="levels">
+
+<h2>🎓 Educational Stages</h2>
+
+<p class="section-intro">
+Select the appropriate educational stage.
+</p>
+
+<div class="services">
+
+<a class="service" href="#courses">
+<div class="service-icon" aria-hidden="true">📘</div>
+<h3>Primary Education</h3>
+<p>Structured lessons and developmentally appropriate learning activities.</p>
+</a>
+
+<a class="service" href="#courses">
+<div class="service-icon" aria-hidden="true">📗</div>
+<h3>Preparatory Education</h3>
+<p>Lessons, reviews, and guided learning activities.</p>
+</a>
+
+<a class="service" href="#courses">
+<div class="service-icon" aria-hidden="true">📙</div>
+<h3>Secondary Education</h3>
+<p>Academic content and advanced learning skills.</p>
+</a>
+
+<a class="service" href="#research">
+<div class="service-icon" aria-hidden="true">🎓</div>
+<h3>University and Graduate Studies</h3>
+<p>Scientific research and academic skills.</p>
+</a>
+
+</div>
+</section>
+
+
+<!-- COURSES -->
+
+<section class="section" id="courses">
+
+<h2>📚 Learning Center</h2>
+
+<p class="section-intro">
+Core educational and academic fields.
+</p>
+
+<div class="services searchable-services">
+
+<article class="service">
+
+<div class="service-icon">🇬🇧</div>
+
+<h3>English Language</h3>
+
+<p>
+Development of reading, writing, listening, and speaking skills.
+</p>
+
+</article>
+
+<article class="service" id="reading">
+
+<div class="service-icon">📖</div>
+
+<h3>Intensive Reading</h3>
+
+<p>
+Development of intensive reading skills.
+</p>
+
+</article>
+
+<article class="service" id="inquiry">
+
+<div class="service-icon">🤝</div>
+
+<h3>Cooperative Inquiry</h3>
+
+<p>
+Resources on the Cooperative Inquiry Strategy.
+</p>
+
+</article>
+
+<article class="service">
+
+<div class="service-icon">📝</div>
+
+<h3>Assessment and Learning Activities</h3>
+
+<p>
+Structured learning activities and formative assessments.
+</p>
+
+</article>
+
+</div>
+</section>
+
+
+<!-- LIBRARY -->
+
+<section class="section" id="library">
+
+<h2>📂 Digital Library</h2>
+
+<p class="section-intro">
+Organized educational and academic resources.
+</p>
+
+<div class="services">
+
+<div class="service">
+<div class="service-icon">📖</div>
+<h3>Books and Reference Materials</h3>
+<p>Educational books and reference materials.</p>
+</div>
+
+<div class="service">
+<div class="service-icon">📄</div>
+<h3>PDF Documents</h3>
+<p>Research papers and educational documents.</p>
+</div>
+
+<div class="service">
+<div class="service-icon">🎥</div>
+<h3>Multimedia Resources</h3>
+<p>Lessons and instructional videos.</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- GALLERY -->
+
+<section class="section" id="gallery">
+
+<h2>🖼️ Educational Image Gallery</h2>
+
+<p class="section-intro">
+A structured space for educational images, learning activities,
+events, and visual resources for the platform.
+</p>
+
+<div class="gallery-toolbar">
+
+<div class="gallery-info">
+The gallery is active, and images can be viewed in full-screen mode.
+</div>
+
+<div class="gallery-filters">
+
+<button
+type="button"
+class="gallery-filter active"
+onclick="filterGallery('all',this)">
+All
+</button>
+
+<button
+type="button"
+class="gallery-filter"
+onclick="filterGallery('education',this)">
+Education
+</button>
+
+<button
+type="button"
+class="gallery-filter"
+onclick="filterGallery('research',this)">
+Scientific Research
+</button>
+
+<button
+type="button"
+class="gallery-filter"
+onclick="filterGallery('activities',this)">
+Learning Activities
+</button>
+
+</div>
+</div>
+
+
+<div class="gallery">
+
+<div class="gallery-item"
+data-category="education"
+onclick="openGalleryImage(this)">
+
+<img
+src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80"
+alt="Educational Environment">
+
+<div class="gallery-caption">
+<strong>Educational Environment</strong>
+<span>Teaching and Learning</span>
+</div>
+
+</div>
+
+
+<div class="gallery-item"
+data-category="education"
+onclick="openGalleryImage(this)">
+
+<img
+src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80"
+alt="Classroom Learning">
+
+<div class="gallery-caption">
+<strong>Classroom Learning</strong>
+<span>Education</span>
+</div>
+
+</div>
+
+
+<div class="gallery-item"
+data-category="research"
+onclick="openGalleryImage(this)">
+
+<img
+src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"
+alt="Scientific Research">
+
+<div class="gallery-caption">
+<strong>Scientific Research</strong>
+<span>Studies and Research</span>
+</div>
+
+</div>
+
+
+<div class="gallery-item"
+data-category="activities"
+onclick="openGalleryImage(this)">
+
+<img
+src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80"
+alt="Learning Activities">
+
+<div class="gallery-caption">
+<strong>Learning Activities</strong>
+<span>Collaborative Learning Activities</span>
+</div>
+
+</div>
+
+
+<div class="gallery-item"
+data-category="education"
+onclick="openGalleryImage(this)">
+
+<img
+src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80"
+alt="Books and Learning Resources">
+
+<div class="gallery-caption">
+<strong>Books and Learning Resources</strong>
+<span>Educational Library</span>
+</div>
+
+</div>
+
+
+<div class="gallery-item"
+data-category="research"
+onclick="openGalleryImage(this)">
+
+<img
+src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?auto=format&fit=crop&w=900&q=80"
+alt="Academic Study and Research">
+
+<div class="gallery-caption">
+<strong>Academic Study and Research</strong>
+<span>Academic Research</span>
+</div>
+
+</div>
+
+
+<div class="gallery-item"
+data-category="activities"
+onclick="openGalleryImage(this)">
+
+<img
+src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80"
+alt="Interactive Learning">
+
+<div class="gallery-caption">
+<strong>Interactive Learning</strong>
+<span>Learning Activities</span>
+</div>
+
+</div>
+
+
+<div class="gallery-item"
+data-category="education"
+onclick="openGalleryImage(this)">
+
+<img
+src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=900&q=80"
+alt="Knowledge and Education">
+
+<div class="gallery-caption">
+<strong>Knowledge and Education</strong>
+<span>Shorouq Almaarefa</span>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- RESEARCH -->
+
+<section class="section" id="research">
+
+<h2>🔬 Scientific Research</h2>
+
+<p class="section-intro">
+An academic environment for research and scholarly study.
+</p>
+
+<div class="services">
+
+<div class="service">
+<div class="service-icon">🎓</div>
+<h3>Master’s Thesis</h3>
+<p>Thesis presentation, findings, and references.</p>
+</div>
+
+<div class="service">
+<div class="service-icon">🔬</div>
+<h3>Studies and Research</h3>
+<p>Academic studies and research outputs.</p>
+</div>
+
+<div class="service">
+<div class="service-icon">📊</div>
+<h3>Research Methodology</h3>
+<p>Resources on scientific research methodology.</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- TOOLS -->
+
+<section class="section" id="tools">
+
+<h2>⚙️ Academic Tools</h2>
+
+<p class="section-intro">
+Tools supporting learning, teaching, and academic research.
+</p>
+
+<div class="services">
+
+<div class="service">
+<div class="service-icon">🔊</div>
+<h3>Text-to-Speech Reading</h3>
+<p>An assistive tool for reading educational texts aloud.</p>
+<button class="action-button" onclick="readTextDemo()">Start</button>
+</div>
+
+<div class="service">
+<div class="service-icon">✍️</div>
+<h3>Academic Rewriting</h3>
+<p>A workspace for academic writing and revision.</p>
+<button class="action-button" onclick="rewriteDemo()">Open Tool</button>
+</div>
+
+<div class="service">
+<div class="service-icon">📄</div>
+<h3>PDF Reader</h3>
+<p>A workspace for PDF learning materials.</p>
+<button class="action-button" onclick="pdfDemo()">Open</button>
+</div>
+
+<div class="service">
+<div class="service-icon">📊</div>
+<h3>PowerPoint</h3>
+<p>Workspace for educational presentation files.</p>
+<button class="action-button" onclick="powerPointDemo()">Open</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- TRANSLATOR -->
+
+<section class="section" id="translator">
+
+<h2>🌍 Electronic Translator</h2>
+
+<p class="section-intro">
+A dedicated interface for accurate educational translation.
+</p>
+
+<textarea
+id="translateText"
+style="width:100%;min-height:120px;padding:12px;border:1px solid var(--border);border-radius:10px;"
+placeholder="Enter the text to translate..."></textarea>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;">
+
+<select id="translateTarget" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit;">
+<option value="en">English</option>
+<option value="ar">Arabic</option>
+</select>
+
+<select id="translateMode" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit;">
+<option value="academic">Academic Educational</option>
+<option value="general">General</option>
+</select>
+
+</div>
+
+<button
+type="button"
+class="action-button"
+style="margin-top:12px;"
+onclick="translateDemo()">
+Translate Text
+</button>
+
+<div
+id="translateResult"
+style="margin-top:15px;color:var(--muted);white-space:pre-wrap;">
+</div>
+
+</section>
+
+
+<!-- AI -->
+
+<section class="section" id="ai">
+
+<h2>✦ Shorouq Almaarefa Assistant</h2>
+
+<p class="section-intro">
+An educational assistant for academic learning, curriculum, reading, and research support.
+</p>
+
+<input
+id="question"
+type="text"
+placeholder="Enter your academic or learning question..."
+style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;">
+
+<button
+type="button"
+class="action-button"
+style="margin-top:12px;"
+onclick="askAI()">
+Ask the Assistant
+</button>
+
+<div
+id="aiResult"
+style="margin-top:15px;color:var(--muted);white-space:pre-wrap;line-height:1.9;">
+</div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section class="section" id="quiz">
+
+<h2>📝 Assessment and Learning Activities</h2>
+
+<p class="section-intro">
+A brief formative assessment.
+</p>
+
+<p>
+What is an important reading skill?
+</p>
+
+<label>
+<input type="radio" name="q1" value="1">
+Finding the main idea
+</label>
+
+<br>
+
+<label>
+<input type="radio" name="q1" value="0">
+Ignoring the text
+</label>
+
+<br><br>
+
+<button
+type="button"
+class="action-button"
+onclick="quiz()">
+Calculate Score
+</button>
+
+<p
+id="quizResult"
+style="margin-top:15px;">
+</p>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+
+<h2>✉️ Communication and Messaging</h2>
+
+<p class="section-intro">
+Communicate with the platform administrator.
+</p>
+
+<input
+id="name"
+type="text"
+placeholder="Full Name"
+style="width:100%;padding:12px;margin-bottom:10px;border:1px solid var(--border);border-radius:10px;">
+
+<input
+id="email"
+type="email"
+placeholder="Email Address"
+style="width:100%;padding:12px;margin-bottom:10px;border:1px solid var(--border);border-radius:10px;">
+
+<textarea
+id="message"
+placeholder="Message"
+style="width:100%;min-height:120px;padding:12px;border:1px solid var(--border);border-radius:10px;"></textarea>
+
+<br><br>
+
+<button
+type="button"
+class="action-button"
+onclick="sendMessage()">
+Send Message
+</button>
+
+<p
+id="messageResult"
+style="margin-top:15px;">
+</p>
+
+</section>
+
+
+
+<!-- PHASE 10: ADVANCED INTELLIGENCE, ANALYTICS & PERSONALIZATION -->
+<section class="section" id="account">
+  <h2>🔐 تسجيل الدخول والحساب</h2>
+  <p class="section-intro">من هنا يمكنك إنشاء حساب جديد أو تسجيل الدخول إلى حسابك لمزامنة التقدم والنتائج والتوصيات والإشعارات. لا توجد كلمة مرور عامة للمتعلمين؛ كل مستخدم ينشئ كلمة المرور الخاصة به.</p>
+  <div class="phase10-two">
+    <div class="phase10-card">
+      <h3>📝 إنشاء حساب جديد</h3>
+      <p class="phase10-muted">لأول مرة؟ أدخل اسمك والبريد الإلكتروني وأنشئ كلمة مرور لا تقل عن 8 أحرف.</p>
+      <input id="authName" type="text" placeholder="الاسم الكامل" maxlength="80" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
+      <input id="authEmail" type="email" placeholder="البريد الإلكتروني" maxlength="160" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
+      <input id="authPassword" type="password" placeholder="كلمة المرور (8 أحرف أو أكثر)" minlength="8" maxlength="128" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
+      <button class="action-button" type="button" onclick="p10Register()">إنشاء الحساب</button>
+    </div>
+    <div class="phase10-card">
+      <h3>🔑 تسجيل الدخول</h3>
+      <p class="phase10-muted">لديك حساب بالفعل؟ أدخل البريد الإلكتروني وكلمة المرور اللذين أنشأتهما عند التسجيل.</p>
+      <input id="loginEmail" type="email" placeholder="البريد الإلكتروني" maxlength="160" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
+      <input id="loginPassword" type="password" placeholder="كلمة المرور" maxlength="128" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
+      <button class="action-button" type="button" onclick="p10Login()">دخول</button>
+      <button class="action-button" type="button" style="margin-left:8px;" onclick="p10Logout()">تسجيل الخروج</button>
+    </div>
+  </div>
+  <div id="authResult" class="phase10-alert" style="display:none;margin-top:12px;"></div>
+  <div class="phase10-card" style="margin-top:14px;border:2px solid var(--primary);">
+    <strong>📌 طريقة الاستخدام:</strong> إذا لم يكن لديك حساب اختر «إنشاء حساب». وإذا كان لديك حساب أدخل بياناتك في «تسجيل الدخول». بعد الدخول ستظهر بياناتك في لوحة التعلم تلقائيًا.
+  </div>
+</section>
+
+<section class="section" id="dashboard">
+<h2>📈 Learning Dashboard</h2>
+<p class="section-intro">Personalized learning analytics, progress tracking, recommendations, notifications, and platform status.</p>
+
+<div class="phase10-grid">
+  <div class="phase10-card"><span class="phase10-muted">Overall Progress</span><strong id="p10Progress">0%</strong><div class="phase10-progress"><span id="p10ProgressBar"></span></div></div>
+  <div class="phase10-card"><span class="phase10-muted">Completed Lessons</span><strong id="p10Lessons">0</strong></div>
+  <div class="phase10-card"><span class="phase10-muted">Average Score</span><strong id="p10Score">0%</strong></div>
+  <div class="phase10-card"><span class="phase10-muted">Notifications</span><strong id="p10Notifications">0</strong></div>
+</div>
+
+<div class="phase10-two" style="margin-top:14px;">
+  <div class="phase10-card">
+    <h3 style="color:var(--primary);">👤 Learner Profile</h3>
+    <p id="p10UserState" class="phase10-muted">Guest mode — sign in through the backend to synchronize your learning data.</p>
+    <div class="phase10-actions">
+      <button type="button" class="action-button" onclick="p10LoadDashboard()">Refresh Dashboard</button>
+      <button type="button" class="action-button" onclick="p10DemoProgress()">Record Learning Activity</button>
+    </div>
+    <div id="p10ProfileResult" class="phase10-alert" style="display:none;"></div>
+  </div>
+  <div class="phase10-card">
+    <h3 style="color:var(--primary);">🎯 Personalized Recommendations</h3>
+    <div id="p10Recommendations" class="phase10-list"><div class="phase10-item phase10-muted">Loading recommendations…</div></div>
+  </div>
+</div>
+
+<div class="phase10-two" style="margin-top:14px;">
+  <div class="phase10-card">
+    <h3 style="color:var(--primary);">🔔 Notifications</h3>
+    <div id="p10NotificationList" class="phase10-list"><div class="phase10-item phase10-muted">No notifications loaded.</div></div>
+  </div>
+  <div class="phase10-card">
+    <h3 style="color:var(--primary);">📊 Performance Analysis</h3>
+    <table class="phase10-table"><thead><tr><th>Indicator</th><th>Value</th></tr></thead><tbody id="p10Analytics"><tr><td>Data source</td><td>Local/Backend</td></tr></tbody></table>
+  </div>
+</div>
+
+<div class="phase10-card" style="margin-top:14px;">
+  <h3 style="color:var(--primary);">⚙️ Platform Services</h3>
+  <div class="phase10-grid" style="margin-top:10px;">
+    <div><span class="phase10-muted">Backend</span><div id="p10Backend" class="phase10-status">Checking…</div></div>
+    <div><span class="phase10-muted">Time Zone</span><div class="phase10-status">Africa/Cairo</div></div>
+    <div><span class="phase10-muted">AI Assistant</span><div id="p10AI" class="phase10-status">Checking…</div></div>
+    <div><span class="phase10-muted">Translation</span><div id="p10Translation" class="phase10-status">Available via API</div></div>
+  </div>
+</div>
+</section>
+</div>
+
+
+
+<section class="section" id="learner-upload-tools" style="display:none;">
+  <h2>📤 Learner File Submission</h2>
+  <p class="section-intro">Signed-in learners can upload educational work and learning resources. Uploads remain private and pending until the administrator reviews them.</p>
+  <div class="phase10-grid" style="margin-bottom:16px;">
+    <button class="action-button" type="button" onclick="p10SelectSubmission('image')">🖼️ Upload Image</button>
+    <button class="action-button" type="button" onclick="p10SelectSubmission('video')">🎥 Upload Video</button>
+    <button class="action-button" type="button" onclick="p10SelectSubmission('powerpoint')">📊 Upload PowerPoint</button>
+    <button class="action-button" type="button" onclick="p10SelectSubmission('document')">📄 Upload Document</button>
+  </div>
+  <div class="phase10-two">
+    <div class="phase10-card">
+      <h3 id="p10SubmissionTitle">➕ Upload Educational File</h3>
+      <input id="p10SubmissionFile" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mov,.ppt,.pptx,.pdf,.doc,.docx,.txt" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;">
+      <input id="p10SubmissionMetaTitle" placeholder="Title" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:10px;">
+      <textarea id="p10SubmissionDescription" placeholder="Brief educational description" rows="3" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:10px;"></textarea>
+      <button class="action-button" type="button" style="margin-top:12px;" onclick="p10UploadSubmission()">Upload for Review</button>
+      <div id="p10SubmissionResult" class="phase10-alert" style="display:none;margin-top:10px;"></div>
+      <p class="phase10-muted" style="margin-top:10px;">Maximum 50 MB. Files are reviewed by the administrator before becoming public educational content.</p>
+    </div>
+    <div class="phase10-card">
+      <h3>📋 My Uploads</h3>
+      <div id="p10SubmissionList" class="phase10-list"><div class="phase10-item phase10-muted">Sign in to view your uploads.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="admin-tools">
+  <h2>🛡️ Administration & Digital Library</h2>
+  <p class="section-intro">Administrative tools are available only to authorized administrators.</p>
+  <div class="phase10-two">
+    <div class="phase10-card">
+      <h3>Library upload</h3>
+      <input id="adminFile" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,.png,.jpg,.jpeg" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;">
+      <button class="action-button" type="button" style="margin-top:10px;" onclick="p10UploadLibrary()">Upload Resource</button>
+      <div id="libraryResult" class="phase10-alert" style="display:none;margin-top:10px;"></div>
+      <div id="libraryList" class="phase10-list" style="margin-top:10px;"></div>
+    </div>
+    <div class="phase10-card">
+      <h3>Administrator overview</h3>
+      <button class="action-button" type="button" onclick="p10LoadAdmin()">Refresh Admin Data</button>
+      <div id="adminResult" class="phase10-list" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="section" id="admin-content" style="display:none;">
+  <h2>⚙️ Admin Control — Educational Content Management</h2>
+  <p class="section-intro">Only the platform administrator can add, publish, replace, or delete educational content.</p>
+  <div class="phase10-grid" style="margin-bottom:16px;">
+    <button class="action-button" type="button" onclick="p10SelectContent('image')">🖼️ Images</button>
+    <button class="action-button" type="button" onclick="p10SelectContent('video')">🎥 Videos</button>
+    <button class="action-button" type="button" onclick="p10SelectContent('powerpoint')">📊 PowerPoint</button>
+    <button class="action-button" type="button" onclick="p10SelectContent('document')">📄 Documents</button>
+    <button class="action-button" type="button" onclick="p10SelectContent('resource')">📚 Resources</button>
+  </div>
+  <div class="phase10-two">
+    <div class="phase10-card">
+      <h3 id="p10ContentTitle">➕ Add Educational Content</h3>
+      <input id="p10ContentFile" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mov,.ppt,.pptx,.pdf,.doc,.docx,.txt" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;">
+      <input id="p10MetaTitle" placeholder="Content title" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:10px;">
+      <textarea id="p10MetaDescription" placeholder="Educational description" rows="3" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:10px;"></textarea>
+      <input id="p10MetaSubject" placeholder="Subject" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:10px;">
+      <input id="p10MetaCourse" placeholder="Course" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:10px;">
+      <input id="p10MetaLesson" placeholder="Lesson" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:10px;">
+      <select id="p10MetaStatus" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:10px;"><option value="published">Publish immediately</option><option value="draft">Save as draft</option></select>
+      <button class="action-button" type="button" style="margin-top:12px;" onclick="p10UploadEducationalContent()">Upload &amp; Publish</button>
+      <div id="p10ContentResult" class="phase10-alert" style="display:none;margin-top:10px;"></div>
+      <p class="phase10-muted" style="margin-top:10px;">Maximum file size: 50 MB in local mode. Only educational media and common learning documents are accepted.</p>
+    </div>
+    <div class="phase10-card">
+      <h3>📚 Published &amp; Draft Content</h3>
+      <div id="p10ContentList" class="phase10-list"><div class="phase10-item phase10-muted">Sign in as administrator to manage content.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+
+<strong>
+Shorouq Almaarefa | Educational Platform
+</strong>
+
+<p>
+Educational Dashboard 2026
+</p>
 
 </footer>
 
+</main>
+
+
+<!-- SITE MAP -->
+
+<div
+class="site-map"
+id="siteMap"
+onclick="closeSiteMap(event)">
+
+<div class="site-map-box">
+
+<div class="site-map-header">
+
+<h2>🗺️ Shorouq Almaarefa Site Map</h2>
+
+<button
+type="button"
+class="site-map-close"
+onclick="closeSiteMap()">
+×
+</button>
+
+</div>
+
+<div class="site-map-grid">
+
+<a class="map-link" href="#home" onclick="navigateFromMap()">
+<strong>🏠 Home</strong>
+<span>Main platform page</span>
+</a>
+
+<a class="map-link" href="#levels" onclick="navigateFromMap()">
+<strong>🎓 Educational Stages</strong>
+<span>Four educational stages</span>
+</a>
+
+<a class="map-link" href="#courses" onclick="navigateFromMap()">
+<strong>📚 Learning Center</strong>
+<span>Core educational fields</span>
+</a>
+
+<a class="map-link" href="#reading" onclick="navigateFromMap()">
+<strong>📖 Intensive Reading</strong>
+<span>Intensive reading development</span>
+</a>
+
+<a class="map-link" href="#inquiry" onclick="navigateFromMap()">
+<strong>🤝 Cooperative Inquiry</strong>
+<span>Cooperative inquiry learning</span>
+</a>
+
+<a class="map-link" href="#library" onclick="navigateFromMap()">
+<strong>📂 Digital Library</strong>
+<span>Books, documents, and multimedia resources</span>
+</a>
+
+<a class="map-link" href="#gallery" onclick="navigateFromMap()">
+<strong>🖼️ Image Gallery</strong>
+<span>Educational and research images</span>
+</a>
+
+<a class="map-link" href="#research" onclick="navigateFromMap()">
+<strong>🔬 Scientific Research</strong>
+<span>Research and academic studies</span>
+</a>
+
+<a class="map-link" href="#tools" onclick="navigateFromMap()">
+<strong>⚙️ Academic Tools</strong>
+<span>Educational and academic tools</span>
+</a>
+
+<a class="map-link" href="#translator" onclick="navigateFromMap()">
+<strong>🌍 Electronic Translator</strong>
+<span>Translation service</span>
+</a>
+
+<a class="map-link" href="#ai" onclick="navigateFromMap()">
+<strong>✦ Shorouq Almaarefa Assistant</strong>
+<span>Educational assistant</span>
+</a>
+
+<a class="map-link" href="#quiz" onclick="navigateFromMap()">
+<strong>✓ Assessment and learning activities</strong>
+<span>Assessment and Learning Activities</span>
+</a>
+
+<a class="map-link" href="#contact" onclick="navigateFromMap()">
+<strong>✉️ Communication</strong>
+<span>Messaging and communication</span>
+</a>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- LIGHTBOX -->
+
+<div
+class="lightbox"
+id="lightbox"
+onclick="closeLightbox(event)">
+
+<div class="lightbox-content">
+
+<button
+type="button"
+class="lightbox-close"
+onclick="closeLightbox()">
+×
+</button>
+
+<img
+id="lightboxImage"
+src=""
+alt="">
+
+<div
+class="lightbox-title"
+id="lightboxTitle">
+</div>
+
+</div>
+</div>
+
+
+<!-- BACK TO TOP -->
+
+<button
+id="backTop"
+class="back-top"
+type="button"
+onclick="scrollToTop()"
+aria-label="Return to top">
+↑
+</button>
+
+
+<script>
+"use strict";
+const APP_CONFIG={appName:"Shorouq Almaarefa Educational Platform",phase:"10.0",timeZone:"Africa/Cairo",apiBase:window.location.protocol==="file:"?"http://localhost:3000":window.location.origin};
+function byId(id){return document.getElementById(id)}
+function saveLocal(key,value){try{localStorage.setItem(key,value)}catch(e){}}
+function loadLocal(key,fallback=""){try{const v=localStorage.getItem(key);return v===null?fallback:v}catch(e){return fallback}}
+function setResult(el,text,type){if(!el)return;el.textContent=text;el.style.color=type==="success"?"var(--success)":type==="danger"?"var(--danger)":"var(--muted)"}
+async function checkBackendStatus(){try{const response=await fetch((APP_CONFIG.apiBase||"")+"/api/health",{headers:{"Accept":"application/json"}});if(!response.ok)throw new Error("Backend unavailable");const data=await response.json();return data}catch(e){return null}}
+function updateClock(){const c=byId("clock");if(c)c.textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date())}
+updateClock();setInterval(updateClock,1000);checkBackendStatus().then(function(status){if(!status)return;document.documentElement.setAttribute("data-backend","online");if(byId("translateResult")&&status.aiConfigured===false){} });
+function toggleMenu(){if(window.innerWidth<=1000)document.body.classList.toggle("mobile-menu");else document.body.classList.toggle("collapsed")}
+function toggleDark(){document.body.classList.toggle("dark");saveLocal("shorouqDark",document.body.classList.contains("dark")?"true":"false")}
+function setFontSize(size){const n=Number(size);if(Number.isNaN(n)||n<12||n>22)return;document.body.style.fontSize=n+"px";saveLocal("shorouqFont",n+"px")}
+function increaseText(){setFontSize((parseInt(loadLocal("shorouqFont","16"),10)||16)+1)}
+function decreaseText(){setFontSize((parseInt(loadLocal("shorouqFont","16"),10)||16)-1)}
+function openSiteMap(){const m=byId("siteMap");if(!m)return;m.classList.add("show");document.body.style.overflow="hidden"}
+function closeSiteMap(e){if(e&&e.target&&e.target.id!=="siteMap")return;const m=byId("siteMap");if(!m)return;m.classList.remove("show");document.body.style.overflow=""}
+function navigateFromMap(){const m=byId("siteMap");if(m)m.classList.remove("show");document.body.style.overflow="";if(window.innerWidth<=1000)document.body.classList.remove("mobile-menu")}
+function filterGallery(category,button){document.querySelectorAll(".gallery-filter").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");document.querySelectorAll(".gallery-item").forEach(item=>item.style.display=(category==="all"||item.getAttribute("data-category")===category)?"":"none");saveLocal("shorouqGalleryFilter",category)}
+function openGalleryImage(item){if(!item)return;const image=item.querySelector("img"),title=item.querySelector(".gallery-caption strong"),lightbox=byId("lightbox"),li=byId("lightboxImage"),lt=byId("lightboxTitle");if(!image||!lightbox||!li||!lt)return;li.src=image.currentSrc||image.src;li.alt=image.alt||"";lt.textContent=title?title.textContent:"";lightbox.classList.add("show");document.body.style.overflow="hidden"}
+function closeLightbox(e){if(e&&e.target&&e.target.id!=="lightbox")return;const l=byId("lightbox");if(!l)return;l.classList.remove("show");document.body.style.overflow=""}
+function searchServices(){const input=byId("siteSearch"),result=byId("searchResult");if(!input)return;const q=input.value.trim().toLowerCase();let count=0;document.querySelectorAll(".searchable-services .service").forEach(item=>{const visible=!q||item.textContent.toLowerCase().includes(q);item.style.display=visible?"":"none";if(q&&visible)count++});if(result)result.textContent=q?"Matching results: "+count:""}
+async function postJSON(endpoint,payload){const response=await fetch((APP_CONFIG.apiBase||"")+endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});let data={};try{data=await response.json()}catch(e){}if(!response.ok){throw new Error(data.error||("HTTP "+response.status))}return data}
+async function translateDemo(){const field=byId("translateText"),result=byId("translateResult"),target=byId("translateTarget"),mode=byId("translateMode");if(!field||!result)return;const text=field.value.trim();if(!text){setResult(result,"Please enter the text to translate.","danger");return}saveLocal("shorouqTranslation",text);if(!APP_CONFIG.apiBase){setResult(result,"The platform backend is not available.","danger");return}setResult(result,"Translating with the educational translation service...","info");try{const data=await postJSON("/api/translate",{text,source:"auto",target:target?target.value:"en",mode:mode?mode.value:"academic"});const translated=data.translation||data.translatedText||data.result;if(!translated)throw new Error("Empty translation response");result.textContent=translated;result.style.color="var(--text)";saveLocal("shorouqTranslationResult",translated)}catch(e){console.error(e);setResult(result,"Translation service is unavailable. Please verify the backend configuration.","danger")}}
+async function askAI(){const q=byId("question"),r=byId("aiResult");if(!q||!r)return;const text=q.value.trim();if(!text){setResult(r,"Please enter your academic or learning question.","danger");return}saveLocal("shorouqQuestion",text);if(!APP_CONFIG.apiBase){setResult(r,"The platform backend is not available.","danger");return}setResult(r,"Connecting to the educational assistant...","info");try{const data=await postJSON("/api/ai",{question:text,application:APP_CONFIG.appName,domain:"academic-educational",language:"en"});const answer=data.answer||data.response||data.result;if(!answer)throw new Error("Empty AI response");r.textContent=answer;r.style.color="var(--text)";saveLocal("shorouqQuestionResult",answer)}catch(e){console.error(e);setResult(r,"The educational assistant is unavailable. Please verify the backend configuration.","danger")}}
+async function sendMessage(){const name=byId("name"),email=byId("email"),message=byId("message"),r=byId("messageResult");if(!name||!email||!message||!r)return;const values={name:name.value.trim(),email:email.value.trim(),message:message.value.trim()};if(!values.name||!values.email||!values.message){setResult(r,"Please complete all required fields.","danger");return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)){setResult(r,"Please enter a valid email address.","danger");return}if(window.location.protocol==="file:"){const list=JSON.parse(loadLocal("shorouqLocalMessages","[]")||"[]");list.push({...values,createdAt:new Date().toISOString()});saveLocal("shorouqLocalMessages",JSON.stringify(list));setResult(r,"Live message delivery requires the platform backend. The message has been saved locally.","danger");name.value="";email.value="";message.value="";return}setResult(r,"Sending your message...","info");try{const data=await postJSON("/api/contact",{...values,createdAt:new Date().toISOString()});if(data.success===false)throw new Error("Rejected");setResult(r,"Your message has been sent successfully.","success");name.value="";email.value="";message.value=""}catch(e){console.error(e);setResult(r,"The live messaging service is unavailable. Please verify the backend connection.","danger")}}
+function quiz(){const a=document.querySelector('input[name="q1"]:checked'),r=byId("quizResult");if(!r)return;if(!a){setResult(r,"Please select an answer first.","danger");return}if(a.value==="1")setResult(r,"Correct answer ✓","success");else setResult(r,"Incorrect answer.","danger")}
+function readTextDemo(){const f=byId("translateText");if(!f||!f.value.trim()){alert("Please enter text in the academic workspace first.");return}if("speechSynthesis"in window){const s=new SpeechSynthesisUtterance(f.value);s.lang="en-US";s.rate=0.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(s)}else alert("The current browser does not support text-to-speech.")}
+function rewriteDemo(){const f=byId("translateText"),r=byId("translateResult");if(f){f.focus();f.scrollIntoView({behavior:"smooth",block:"center"})}if(r)setResult(r,"The academic rewriting workspace is ready for live service integration.","info")}
+function openLocalFile(accept,message){const input=document.createElement("input");input.type="file";input.accept=accept;input.style.display="none";document.body.appendChild(input);input.onchange=()=>{if(input.files&&input.files.length)alert(message+"\n"+input.files[0].name);input.remove()};input.click()}
+function pdfDemo(){openLocalFile(".pdf,application/pdf","Selected PDF:")}
+function powerPointDemo(){openLocalFile(".ppt,.pptx","Selected PowerPoint presentation:")}
+function scrollToTop(){window.scrollTo({top:0,behavior:"smooth"})}
+const backTop=byId("backTop");if(backTop){window.addEventListener("scroll",()=>backTop.classList.toggle("show",window.scrollY>500),{passive:true})}
+document.addEventListener("keydown",event=>{if(event.key!=="Escape")return;const lightbox=byId("lightbox"),map=byId("siteMap");if(lightbox)lightbox.classList.remove("show");if(map)map.classList.remove("show");document.body.style.overflow=""})
+window.addEventListener("resize",()=>{if(window.innerWidth>1000)document.body.classList.remove("mobile-menu")},{passive:true})
+document.querySelectorAll(".gallery-item").forEach(item=>{item.setAttribute("tabindex","0");item.setAttribute("role","button");item.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openGalleryImage(item)}})})
+const savedDark=loadLocal("shorouqDark","false");if(savedDark==="true")document.body.classList.add("dark");const savedFont=parseInt(loadLocal("shorouqFont","16"),10);if(!Number.isNaN(savedFont))setFontSize(savedFont);const savedTranslation=loadLocal("shorouqTranslation","");if(savedTranslation&&byId("translateText"))byId("translateText").value=savedTranslation;const savedQuestion=loadLocal("shorouqQuestion","");if(savedQuestion&&byId("question"))byId("question").value=savedQuestion;const savedTranslationResult=loadLocal("shorouqTranslationResult","");if(savedTranslationResult&&byId("translateResult")){byId("translateResult").textContent=savedTranslationResult;byId("translateResult").style.color="var(--text)"}const savedQuestionResult=loadLocal("shorouqQuestionResult","");if(savedQuestionResult&&byId("aiResult")){byId("aiResult").textContent=savedQuestionResult;byId("aiResult").style.color="var(--text)"};const savedGallery=loadLocal("shorouqGalleryFilter","all");if(savedGallery!=="all"){const btn=Array.from(document.querySelectorAll(".gallery-filter")).find(b=>b.textContent.trim().toLowerCase()===savedGallery.toLowerCase());filterGallery(savedGallery,btn||null)}
+document.documentElement.setAttribute("data-phase","10");
+</script>
+
+
+<script>
+/* =========================================================
+   SHOROUQ ALMAAREFA — PHASE 10
+   Advanced Intelligence, Analytics & Personalization
+   Time zone: Africa/Cairo
+   ========================================================= */
+(function(){
+  "use strict";
+  const P10_KEY="shorouqPhase10State";
+  function state(){try{return JSON.parse(localStorage.getItem(P10_KEY)||'{"progress":0,"lessons":0,"scores":[],"notifications":[]}')}catch(e){return {progress:0,lessons:0,scores:[],notifications:[]}}}
+  function save(s){try{localStorage.setItem(P10_KEY,JSON.stringify(s))}catch(e){}}
+  function pct(n){return Math.max(0,Math.min(100,Math.round(Number(n)||0)))}
+  function renderLocal(){const s=state();const avg=s.scores.length?Math.round(s.scores.reduce((a,b)=>a+b,0)/s.scores.length):0;const p=pct(s.progress);if(byId('p10Progress'))byId('p10Progress').textContent=p+'%';if(byId('p10ProgressBar'))byId('p10ProgressBar').style.width=p+'%';if(byId('p10Lessons'))byId('p10Lessons').textContent=s.lessons||0;if(byId('p10Score'))byId('p10Score').textContent=avg+'%';if(byId('p10Notifications'))byId('p10Notifications').textContent=(s.notifications||[]).filter(n=>!n.read).length;}
+  function localRecommendations(){const s=state();const items=[];if(pct(s.progress)<30)items.push('Start with a foundational lesson and complete one short activity.');else if(pct(s.progress)<70)items.push('Continue your current learning path and review your recent assessment.');else items.push('Review advanced material and attempt a new formative assessment.');if((s.scores||[]).length&&Math.min.apply(null,s.scores)<70)items.push('Review skills associated with your lowest recent assessment result.');items.push('Use the Electronic Translator and Shorouq Almaarefa Assistant when they support your learning task.');const el=byId('p10Recommendations');if(el)el.innerHTML=items.map(x=>'<div class="phase10-item">🎯 '+x+'</div>').join('')}
+  function renderNotifications(){const s=state();const el=byId('p10NotificationList');if(!el)return;const n=s.notifications||[];el.innerHTML=n.length?n.slice(-5).reverse().map((x,i)=>'<div class="phase10-item"><span class="phase10-status">'+(x.read?'Read':'New')+'</span> '+x.text+'<div class="phase10-muted">'+new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short'}).format(new Date(x.createdAt))+'</div></div>').join(''):'<div class="phase10-item phase10-muted">No notifications yet.</div>'}
+  function renderAnalytics(){const s=state(),avg=s.scores.length?Math.round(s.scores.reduce((a,b)=>a+b,0)/s.scores.length):0;const rows=[['Progress',pct(s.progress)+'%'],['Lessons completed',String(s.lessons||0)],['Assessments recorded',String((s.scores||[]).length)],['Average score',avg+'%'],['Time zone','Africa/Cairo']];const el=byId('p10Analytics');if(el)el.innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')}
+  async function api(path,opts){const r=await fetch((APP_CONFIG.apiBase||'')+path,Object.assign({headers:{'Accept':'application/json','Content-Type':'application/json'}},opts||{}));let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d}
+  async function loadBackend(){try{const h=await api('/api/health');if(byId('p10Backend'))byId('p10Backend').textContent='Online';if(byId('p10AI'))byId('p10AI').textContent=h.aiConfigured?'Configured':'Needs API key';if(h.timeZone&&h.timeZone!=='Africa/Cairo'&&byId('p10Backend'))byId('p10Backend').textContent='Online · '+h.timeZone;const me=await api('/api/me');if(me&&me.user){if(byId('admin-content'))byId('admin-content').style.display=me.user.role==='admin'?'block':'none';if(byId('learner-upload-tools'))byId('learner-upload-tools').style.display='block';try{await window.p10LoadSubmissions()}catch(e){}if(byId('p10UserState'))byId('p10UserState').textContent='Signed in as '+(me.user.name||me.user.email||'learner')+'. Dashboard data is synchronized with the backend.';if(me.user.role==='admin'){try{await window.p10LoadContent()}catch(e){}}const a=await api('/api/analytics');if(a&&a.analytics){const st=state();st.progress=a.analytics.progress||st.progress;st.lessons=a.analytics.lessonsCompleted||st.lessons;st.scores=a.analytics.scores||st.scores;save(st)}const rec=await api('/api/recommendations');if(rec.recommendations&&byId('p10Recommendations'))byId('p10Recommendations').innerHTML=rec.recommendations.map(x=>'<div class="phase10-item">🎯 '+x+'</div>').join('');const no=await api('/api/notifications');if(no.notifications){const st=state();st.notifications=no.notifications;save(st);renderNotifications()}}}catch(e){if(byId('p10Backend'))byId('p10Backend').textContent='Local mode';if(byId('p10AI'))byId('p10AI').textContent='Backend required';}}
+  window.p10DemoProgress=async function(){const s=state();s.progress=pct((s.progress||0)+10);s.lessons=(s.lessons||0)+1;s.scores=(s.scores||[]).concat([Math.min(100,70+s.lessons*3)]).slice(-10);s.notifications=(s.notifications||[]).concat([{text:'Learning activity recorded successfully.',createdAt:new Date().toISOString(),read:false}]).slice(-10);save(s);renderLocal();renderRecommendations();renderNotifications();renderAnalytics();try{await api('/api/progress',{method:'POST',body:JSON.stringify({progress:s.progress,lessonsCompleted:s.lessons})});}catch(e){}try{await api('/api/results',{method:'POST',body:JSON.stringify({score:s.scores[s.scores.length-1],subject:'Learning Activity'})});}catch(e){} };
+  function renderRecommendations(){localRecommendations()}
+  window.p10LoadDashboard=async function(){renderLocal();renderRecommendations();renderNotifications();renderAnalytics();await loadBackend();renderLocal();renderRecommendations();renderNotifications();renderAnalytics()};
+  document.addEventListener('DOMContentLoaded',function(){if(document.documentElement.dataset.phase!=='10')document.documentElement.setAttribute('data-phase','10');window.p10LoadDashboard()});
+})();
+</script>
+
+
+<script>
+(function(){
+  function result(text,ok){const e=document.getElementById('authResult');if(!e)return;e.style.display='block';e.textContent=text;e.style.color=ok?'var(--success)':'var(--danger)';}
+  async function j(url,opts){const r=await fetch((APP_CONFIG.apiBase||'')+url,Object.assign({credentials:'same-origin',headers:{'Accept':'application/json','Content-Type':'application/json'}},opts||{}));let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d}
+  window.p10Register=async function(){try{const name=document.getElementById('authName').value.trim(),email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;if(!name||!email||password.length<8)throw new Error('Enter your name, a valid email, and a password of at least 8 characters.');const d=await j('/api/register',{method:'POST',body:JSON.stringify({name,email,password})});result('Account created successfully. You are now signed in.',true);if(window.p10LoadDashboard)await window.p10LoadDashboard();if(document.getElementById('authPassword'))document.getElementById('authPassword').value='';}catch(e){result(e.message,false)}};
+  window.p10Login=async function(){try{const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;if(!email||!password)throw new Error('Enter your email and password.');await j('/api/login',{method:'POST',body:JSON.stringify({email,password})});result('Signed in successfully. Dashboard data is now synchronized.',true);if(window.p10LoadDashboard)await window.p10LoadDashboard();}catch(e){result(e.message,false)}};
+  window.p10Logout=async function(){try{if(document.getElementById('admin-content'))document.getElementById('admin-content').style.display='none';await j('/api/logout',{method:'POST'});result('You have been signed out.',true);if(window.p10LoadDashboard)await window.p10LoadDashboard();}catch(e){result(e.message,false)}};
+  window.p10UploadLibrary=async function(){const input=document.getElementById('adminFile'),r=document.getElementById('libraryResult');if(!input||!input.files.length){if(r){r.style.display='block';r.textContent='Choose a file first.'}return}const f=input.files[0];if(f.size>10*1024*1024){if(r){r.style.display='block';r.textContent='Maximum file size is 10 MB.'}return}const reader=new FileReader();reader.onload=async()=>{try{await j('/api/library',{method:'POST',body:JSON.stringify({name:f.name,type:f.type,data:reader.result})});if(r){r.style.display='block';r.textContent='Resource uploaded successfully.';r.style.color='var(--success)'}input.value='';await p10LoadLibrary()}catch(e){if(r){r.style.display='block';r.textContent=e.message;r.style.color='var(--danger)'}}};reader.readAsDataURL(f)};
+  window.p10LoadLibrary=async function(){try{const d=await j('/api/library');const el=document.getElementById('libraryList');if(!el)return;el.innerHTML=(d.library||[]).map(x=>'<div class="phase10-item">📄 <a href="/api/library/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener">'+String(x.name).replace(/[<>]/g,'')+'</a> · '+Math.round((x.size||0)/1024)+' KB</div>').join('')||'<div class="phase10-item phase10-muted">No resources uploaded yet.</div>'}catch(e){}};
+  window.p10LoadAdmin=async function(){const el=document.getElementById('adminResult');if(!el)return;try{const [o,u,m]=await Promise.all([j('/api/admin/overview'),j('/api/admin/users'),j('/api/admin/messages')]);el.innerHTML='<div class="phase10-item">Users: '+o.overview.users+'</div><div class="phase10-item">Active sessions: '+o.overview.activeSessions+'</div><div class="phase10-item">Lessons completed: '+o.overview.lessonsCompleted+'</div><div class="phase10-item">Assessments: '+o.overview.assessments+'</div><div class="phase10-item">Average score: '+o.overview.averageScore+'%</div><div class="phase10-item">Messages: '+m.messages.length+'</div>';await p10LoadLibrary();await p10LoadContent()}catch(e){el.innerHTML='<div class="phase10-item">Administrator access required.</div>'}};
+  let p10SelectedKind='resource';
+  let p10SubmissionKind='document';
+  window.p10SelectSubmission=function(kind){p10SubmissionKind=kind||'document';const labels={image:'🖼️ Image',video:'🎥 Video',powerpoint:'📊 PowerPoint',document:'📄 Document'};const t=document.getElementById('p10SubmissionTitle');if(t)t.textContent='➕ Upload '+(labels[p10SubmissionKind]||'Educational File');const input=document.getElementById('p10SubmissionFile');if(input){input.accept={image:'.jpg,.jpeg,.png,.webp,.gif',video:'.mp4,.webm,.mov',powerpoint:'.ppt,.pptx',document:'.pdf,.doc,.docx,.txt'}[p10SubmissionKind]}};
+  window.p10UploadSubmission=async function(){const input=document.getElementById('p10SubmissionFile'),r=document.getElementById('p10SubmissionResult');if(!input||!input.files.length){if(r){r.style.display='block';r.textContent='Choose a file first.';r.style.color='var(--danger)'}return}const f=input.files[0];if(f.size>50*1024*1024){if(r){r.style.display='block';r.textContent='Maximum file size is 50 MB.';r.style.color='var(--danger)'}return}const reader=new FileReader();reader.onload=async()=>{try{await j('/api/submissions',{method:'POST',body:JSON.stringify({name:f.name,type:f.type,data:reader.result,title:document.getElementById('p10SubmissionMetaTitle').value.trim(),description:document.getElementById('p10SubmissionDescription').value.trim()})});if(r){r.style.display='block';r.textContent='Uploaded successfully. Waiting for administrator review.';r.style.color='var(--success)'}input.value='';document.getElementById('p10SubmissionMetaTitle').value='';document.getElementById('p10SubmissionDescription').value='';await p10LoadSubmissions()}catch(e){if(r){r.style.display='block';r.textContent=e.message;r.style.color='var(--danger)'}}};reader.readAsDataURL(f)};
+  window.p10LoadSubmissions=async function(){const el=document.getElementById('p10SubmissionList');if(!el)return;try{const d=await j('/api/submissions');const labels={image:'🖼️',video:'🎥',powerpoint:'📊',document:'📄',resource:'📚'};el.innerHTML=(d.submissions||[]).map(x=>'<div class="phase10-item">'+(labels[x.kind]||'📎')+' <strong>'+String(x.title||x.name).replace(/[<>]/g,'')+'</strong><div class="phase10-muted">'+String(x.status||'pending')+' · '+Math.round((x.size||0)/1024)+' KB</div></div>').join('')||'<div class="phase10-item phase10-muted">No uploads yet.</div>'}catch(e){el.innerHTML='<div class="phase10-item phase10-muted">Sign in to view your uploads.</div>'}};
+  window.p10SelectContent=function(kind){p10SelectedKind=kind||'resource';const labels={image:'🖼️ Image',video:'🎥 Video',powerpoint:'📊 PowerPoint',document:'📄 Document',resource:'📚 Resource'};const title=document.getElementById('p10ContentTitle');if(title)title.textContent='➕ Add '+(labels[p10SelectedKind]||'Educational Content');const input=document.getElementById('p10ContentFile');if(input){const accept={image:'.jpg,.jpeg,.png,.webp,.gif',video:'.mp4,.webm,.mov',powerpoint:'.ppt,.pptx',document:'.pdf,.doc,.docx,.txt',resource:'.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mov,.ppt,.pptx,.pdf,.doc,.docx,.txt'}[p10SelectedKind];input.accept=accept}}
+  window.p10UploadEducationalContent=async function(){const input=document.getElementById('p10ContentFile'),r=document.getElementById('p10ContentResult');if(!input||!input.files.length){if(r){r.style.display='block';r.textContent='Choose an educational file first.';r.style.color='var(--danger)'}return}const f=input.files[0];if(f.size>50*1024*1024){if(r){r.style.display='block';r.textContent='Maximum file size is 50 MB.';r.style.color='var(--danger)'}return}const reader=new FileReader();reader.onload=async()=>{try{const payload={name:f.name,type:f.type,data:reader.result,title:document.getElementById('p10MetaTitle').value.trim(),description:document.getElementById('p10MetaDescription').value.trim(),subject:document.getElementById('p10MetaSubject').value.trim(),course:document.getElementById('p10MetaCourse').value.trim(),lesson:document.getElementById('p10MetaLesson').value.trim(),status:document.getElementById('p10MetaStatus').value};const d=await j('/api/library',{method:'POST',body:JSON.stringify(payload)});if(r){r.style.display='block';r.textContent='Educational content uploaded successfully.';r.style.color='var(--success)'}input.value='';await p10LoadContent();await p10LoadLibrary();return d}catch(e){if(r){r.style.display='block';r.textContent=e.message;r.style.color='var(--danger)'}}};reader.readAsDataURL(f)};
+  window.p10LoadContent=async function(){const el=document.getElementById('p10ContentList');if(!el)return;try{const d=await j('/api/admin/content');const list=d.content||[];el.innerHTML=list.length?list.map(x=>'<div class="phase10-item"><strong>'+String(x.title||x.name).replace(/[<>]/g,'')+'</strong><div class="phase10-muted">'+String(x.kind||'resource')+' · '+String(x.status||'published')+' · '+Math.round((x.size||0)/1024)+' KB</div><div style="margin-top:6px"><a href="/api/library/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener">Preview / Open</a> &nbsp; <button type="button" class="action-button" style="padding:6px 10px" onclick="p10DeleteContent(\''+x.id+'\',\''+String(x.title||x.name).replace(/['\\]/g,'')+'\')">Delete</button></div></div>').join(''):'<div class="phase10-item phase10-muted">No educational content has been uploaded yet.</div>'}catch(e){el.innerHTML='<div class="phase10-item phase10-muted">Administrator access required.</div>'}};
+  window.p10DeleteContent=async function(id,title){if(!confirm('Delete this educational item?\n\n'+title))return;try{await j('/api/admin/content/'+encodeURIComponent(id),{method:'DELETE'});await p10LoadContent();await p10LoadLibrary()}catch(e){alert(e.message)}};
+  document.addEventListener('DOMContentLoaded',function(){p10LoadLibrary()});
+})();
+</script>
 </body>
 </html>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
