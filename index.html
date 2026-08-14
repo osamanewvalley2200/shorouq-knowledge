@@ -1753,24 +1753,24 @@ style="margin-top:15px;">
 
 <!-- PHASE 10: ADVANCED INTELLIGENCE, ANALYTICS & PERSONALIZATION -->
 <section class="section" id="account">
-  <h2>🔐 تسجيل الدخول والحساب</h2>
-  <p class="section-intro">من هنا يمكنك إنشاء حساب جديد أو تسجيل الدخول إلى حسابك لمزامنة التقدم والنتائج والتوصيات والإشعارات. لا توجد كلمة مرور عامة للمتعلمين؛ كل مستخدم ينشئ كلمة المرور الخاصة به.</p>
+  <h2>🔐 Login & Account</h2>
+  <p class="section-intro">من هنا يمكنك Create New Account أوLogin إلى حسابك لمزامنة التقدم والنتائج والتوصيات والإشعارات. لا توجد كلمة مرور عامة للمتعلمين؛ كل مستخدم ينشئ Password الخاصة به.</p>
   <div class="phase10-two">
     <div class="phase10-card">
-      <h3>📝 إنشاء حساب جديد</h3>
+      <h3>📝 Create New Account</h3>
       <p class="phase10-muted">لأول مرة؟ أدخل اسمك والبريد الإلكتروني وأنشئ كلمة مرور لا تقل عن 8 أحرف.</p>
-      <input id="authName" type="text" placeholder="الاسم الكامل" maxlength="80" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
-      <input id="authEmail" type="email" placeholder="البريد الإلكتروني" maxlength="160" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
-      <input id="authPassword" type="password" placeholder="كلمة المرور (8 أحرف أو أكثر)" minlength="8" maxlength="128" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
+      <input id="authName" type="text" placeholder="Full Name" maxlength="80" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
+      <input id="authEmail" type="email" placeholder="Email Address" maxlength="160" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
+      <input id="authPassword" type="password" placeholder=" Password (8 أحرف أو أكثر)" minlength="8" maxlength="128" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
       <button class="action-button" type="button" onclick="p10Register()">إنشاء الحساب</button>
     </div>
     <div class="phase10-card">
       <h3>🔑 تسجيل الدخول</h3>
-      <p class="phase10-muted">لديك حساب بالفعل؟ أدخل البريد الإلكتروني وكلمة المرور اللذين أنشأتهما عند التسجيل.</p>
-      <input id="loginEmail" type="email" placeholder="البريد الإلكتروني" maxlength="160" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
-      <input id="loginPassword" type="password" placeholder="كلمة المرور" maxlength="128" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
+      <p class="phase10-muted">لديك حساب بالفعل؟ أدخل Email Address وPassword اللذين أنشأتهما عند التسجيل.</p>
+      <input id="loginEmail" type="email" placeholder="Email Address" maxlength="160" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
+      <input id="loginPassword" type="password" placeholder="Password" maxlength="128" style="width:100%;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:10px;">
       <button class="action-button" type="button" onclick="p10Login()">دخول</button>
-      <button class="action-button" type="button" style="margin-left:8px;" onclick="p10Logout()">تسجيل الخروج</button>
+      <button class="action-button" type="button" style="margin-left:8px;" onclick="p10Logout()">Log Out</button>
     </div>
   </div>
   <div id="authResult" class="phase10-alert" style="display:none;margin-top:12px;"></div>
